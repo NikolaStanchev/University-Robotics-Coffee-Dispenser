@@ -93,78 +93,79 @@ void testServo() {
 }
 
 void loop() {
-  testServo();
+  // testServo();
 
-  // currentStateButton1 = digitalRead(BTN_1);
-  // currentStateButton2 = digitalRead(BTN_2);
-  // currentStateConfirmButton = digitalRead(CONFIRM_BTN);
+  currentStateButton1 = digitalRead(BTN_1);
+  currentStateButton2 = digitalRead(BTN_2);
+  currentStateConfirmButton = digitalRead(CONFIRM_BTN);
 
-  // if (currentStateButton1 == HIGH && lastStateButton1 == LOW) {
-  //   Serial.println("- button pressed");
-  //   if (currentScreenIndex == 0) {
-  //     decreaseWeightValue();
-  //   }
+  if (currentStateButton1 == HIGH && lastStateButton1 == LOW) {
+    Serial.println("- button pressed");
+    if (currentScreenIndex == 0) {
+      decreaseWeightValue();
+    }
 
-  //   if (currentScreenIndex == 1 || currentScreenIndex == 2 || currentScreenIndex == 3) {
-  //     goToInputScreen();
-  //     currentScreenIndex = 0;
-  //     isDispensingCoffee = false;
-  //   }
-  // }
+    if (currentScreenIndex == 1 || currentScreenIndex == 2 || currentScreenIndex == 3) {
+      goToInputScreen();
+      currentScreenIndex = 0;
+      isDispensingCoffee = false;
+    }
+  }
 
-  // if (currentStateButton2 == HIGH && lastStateButton2 == LOW) {
-  //   Serial.println("+ button pressed");
-  //   if (currentScreenIndex == 0) {
-  //     increaseWeightValue();
-  //   }
-  //   if (currentScreenIndex == 1 || currentScreenIndex == 2 || currentScreenIndex == 3) {
-  //     goToInputScreen();
-  //     currentScreenIndex = 0;
-  //     isDispensingCoffee = false;
-  //   }
-  // }
+  if (currentStateButton2 == HIGH && lastStateButton2 == LOW) {
+    Serial.println("+ button pressed");
+    if (currentScreenIndex == 0) {
+      increaseWeightValue();
+    }
+    if (currentScreenIndex == 1 || currentScreenIndex == 2 || currentScreenIndex == 3) {
+      goToInputScreen();
+      currentScreenIndex = 0;
+      isDispensingCoffee = false;
+    }
+  }
 
-  // if (currentStateConfirmButton == HIGH && lastStateConfirmButton == LOW) {
-  //   Serial.println("Proceed button pressed");
-  //   if (currentScreenIndex == 0) {
-  //     proceedToConfirmScreen();
-  //     currentScreenIndex = 1;
-  //   } else if (currentScreenIndex == 1) {
-  //     if (scaleZeroed == true) {
-  //       procceedToProgressScreen();
-  //       currentScreenIndex = 2;
-  //       isDispensingCoffee = true;
-  //       targetCoffeeAmount = getCoffeeAmountToDispense();
-  //     } else {
-  //       setupScale();
-  //       scaleZeroed = true;
-  //     }
-  //   }
-  // }
+  if (currentStateConfirmButton == HIGH && lastStateConfirmButton == LOW) {
+    Serial.println("Proceed button pressed");
+    if (currentScreenIndex == 0) {
+      proceedToConfirmScreen();
+      currentScreenIndex = 1;
+    } else if (currentScreenIndex == 1) {
+      if (scaleZeroed == true) {
+        procceedToProgressScreen();
+        currentScreenIndex = 2;
+        isDispensingCoffee = true;
+        targetCoffeeAmount = getCoffeeAmountToDispense();
+      } else {
+        setupScale();
+        scaleZeroed = true;
+      }
+    }
+  }
 
 
-  // lastStateButton1 = currentStateButton1;
-  // lastStateButton2 = currentStateButton2;
-  // lastStateConfirmButton = currentStateConfirmButton;
+  lastStateButton1 = currentStateButton1;
+  lastStateButton2 = currentStateButton2;
+  lastStateConfirmButton = currentStateConfirmButton;
 
-  // if (isDispensingCoffee && currentScreenIndex == 2) {
-  //   long reading = getScaleReading();
-  //   if ( reading < targetCoffeeAmount) {
-  //     Serial.println("Should dispense more coffee");
-  //     updateProgress(reading);
-  //     Serial.println(reading);
-  //     myServo.write(0);
-  //     delay(300);  // Wait 1 second
-  //     myServo.write(180);
-  //   } else if (reading > targetCoffeeAmount && currentScreenIndex == 2) {
-  //     goToSuccessScreen();
-  //     currentScreenIndex = 3;
-  //   }
-  // }
+  if (isDispensingCoffee && currentScreenIndex == 2) {
+    long reading = getScaleReading();
+    if ( reading < targetCoffeeAmount) {
+      Serial.println("Should dispense more coffee");
+      updateProgress(reading);
+      Serial.println(reading);
+      testServo();
+      // myServo.write(0);
+      // delay(300);  // Wait 1 second
+      // myServo.write(180);
+    } else if (reading > targetCoffeeAmount && currentScreenIndex == 2) {
+      goToSuccessScreen();
+      currentScreenIndex = 3;
+    }
+  }
 
-  //   // LVGL
-  // unsigned int tickPeriod = millis() - lastTickMillis;
-  // lv_tick_inc(tickPeriod);
-  // lastTickMillis = millis();
-  // lv_timer_handler(); /* let the GUI do its work */
+    // LVGL
+  unsigned int tickPeriod = millis() - lastTickMillis;
+  lv_tick_inc(tickPeriod);
+  lastTickMillis = millis();
+  lv_timer_handler(); /* let the GUI do its work */
 }

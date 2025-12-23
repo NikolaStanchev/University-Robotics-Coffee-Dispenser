@@ -233,7 +233,7 @@ void create_screen_success_screen() {
             lv_obj_t *obj = lv_label_create(parent_obj);
             lv_obj_set_pos(obj, 147, 103);
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-            lv_label_set_text(obj, "200");
+            lv_label_set_text(obj, "");
         }
     }
     
